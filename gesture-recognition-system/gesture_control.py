@@ -3,10 +3,8 @@ import mediapipe as mp
 import pyautogui
 import numpy as np
 
-# Screen size
 screen_width, screen_height = pyautogui.size()
 
-# Mediapipe setup
 mp_hands = mp.solutions.hands
 mp_draw = mp.solutions.drawing_utils
 
@@ -26,13 +24,11 @@ def count_fingers(hand_landmarks):
     finger_tips = [4, 8, 12, 16, 20]
     fingers = []
 
-    # Thumb
     if hand_landmarks.landmark[4].x < hand_landmarks.landmark[3].x:
         fingers.append(1)
     else:
         fingers.append(0)
 
-    # Other fingers
     for tip in finger_tips[1:]:
         if hand_landmarks.landmark[tip].y < hand_landmarks.landmark[tip - 2].y:
             fingers.append(1)
@@ -68,7 +64,6 @@ while cap.isOpened():
 
             fingers = count_fingers(hand_landmarks)
 
-            # Mouse movement using index finger
             index = hand_landmarks.landmark[8]
 
             x = int(index.x * screen_width)
@@ -81,7 +76,6 @@ while cap.isOpened():
 
             prev_x, prev_y = curr_x, curr_y
 
-            # Gesture detection
             if fingers == 0:
                 gesture = "Fist"
 
@@ -104,7 +98,7 @@ while cap.isOpened():
                 thumb.y - index.y
             )
 
-            # Draw line between thumb and index
+           
             h, w, _ = frame.shape
             x1, y1 = int(thumb.x * w), int(thumb.y * h)
             x2, y2 = int(index.x * w), int(index.y * h)
